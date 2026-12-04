@@ -65,7 +65,7 @@
 #pec .pc-link:hover svg{transform:translateX(5px)}
 #pec .pc-prog{position:fixed;left:0;top:0;height:5px;width:100%;background:linear-gradient(90deg,var(--gold),var(--bx));transform-origin:left;transform:scaleX(0);z-index:9999;border-radius:0 999px 999px 0}
 #pec .pc-hdr{position:sticky;top:calc(10px + env(safe-area-inset-top,0px));z-index:9000;padding-inline:max(10px,env(safe-area-inset-left,0px)) max(10px,env(safe-area-inset-right,0px));margin-top:10px}
-#pec .pc-hdr__in{max-width:1240px;margin-inline:auto;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.9);backdrop-filter:saturate(1.5) blur(14px);-webkit-backdrop-filter:saturate(1.5) blur(14px);border-radius:999px;padding:8px 8px 8px 12px;box-shadow:0 12px 34px -18px rgba(92,4,35,.45);border:1px solid var(--line);transition:box-shadow .3s,padding .3s}
+#pec .pc-hdr__in{max-width:1400px;margin-inline:auto;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.9);backdrop-filter:saturate(1.5) blur(14px);-webkit-backdrop-filter:saturate(1.5) blur(14px);border-radius:999px;padding:8px 8px 8px 12px;box-shadow:0 12px 34px -18px rgba(92,4,35,.45);border:1px solid var(--line);transition:box-shadow .3s,padding .3s}
 #pec .pc-brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
 #pec .pc-brand img{width:44px;height:44px;border-radius:50%;object-fit:cover}
 #pec .pc-brand b{display:block;font-family:var(--f-d);font-weight:600;font-size:.95rem;line-height:1.1;color:var(--navy);max-width:15ch}
@@ -86,12 +86,22 @@
 #pec .pc-burger[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
 #pec .pc-burger[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
 #pec .pc-nav .pc-btn{display:none}
-@media (max-width:1340px){#pec .pc-burger{display:inline-flex}
+@media (max-width:1180px){#pec .pc-burger{display:inline-flex}
 #pec .pc-hdr .pc-btn--cta{display:none}
 #pec .pc-nav{position:absolute;top:calc(100% + 10px);left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));flex-direction:column;align-items:stretch;gap:4px;background:var(--white);border-radius:var(--r);padding:14px;box-shadow:0 30px 60px -24px rgba(92,4,35,.5);transform-origin:top right;transform:scale(.92) translateY(-10px);opacity:0;visibility:hidden;transition:transform .45s var(--spring),opacity .25s,visibility .3s;max-height:calc(100vh - 120px);overflow:auto}
 #pec .pc-nav.is-open{transform:none;opacity:1;visibility:visible}
 #pec .pc-nav a{font-family:var(--f-d);font-weight:600;font-size:1.2rem;padding:13px 18px}
 #pec .pc-nav .pc-btn{display:inline-flex;margin-top:8px;font-family:var(--f-b)}}
+#pec .pc-hdr.is-compact .pc-burger{display:inline-flex}
+#pec .pc-hdr.is-compact .pc-btn--cta{display:none}
+#pec .pc-hdr.is-compact .pc-nav{position:absolute;top:calc(100% + 10px);left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));flex-direction:column;align-items:stretch;gap:4px;background:var(--white);border-radius:var(--r);padding:14px;box-shadow:0 30px 60px -24px rgba(92,4,35,.5);transform-origin:top right;transform:scale(.92) translateY(-10px);opacity:0;visibility:hidden;transition:transform .45s var(--spring),opacity .25s,visibility .3s;max-height:calc(100vh - 120px);overflow:auto}
+#pec .pc-hdr.is-compact .pc-nav.is-open{transform:none;opacity:1;visibility:visible}
+#pec .pc-hdr.is-compact .pc-nav a{font-family:var(--f-d);font-weight:600;font-size:1.2rem;padding:13px 18px}
+#pec .pc-hdr.is-compact .pc-nav .pc-btn{display:inline-flex;margin-top:8px;font-family:var(--f-b)}
+#pec .pc-hdr.pc-measure *{transition:none!important}
+#pec .pc-hdr.is-tight .pc-nav{gap:0}
+#pec .pc-hdr.is-tight .pc-nav a{padding:10px var(--nav-pad,9px);font-size:var(--nav-fs,.86rem)}
+#pec .pc-hdr.is-tight .pc-btn--cta{padding:12px 16px;font-size:var(--nav-fs,.86rem)}
 #pec .pc-blob{position:absolute;border-radius:58% 42% 63% 37%/45% 55% 45% 55%;animation:pcMorph 14s ease-in-out infinite;pointer-events:none}
 @keyframes pcMorph{
   25%{border-radius:40% 60% 38% 62%/60% 38% 62% 40%}
@@ -555,9 +565,12 @@
 @media (max-width:560px){#pec #pc-form{padding:18px 12px;border-radius:var(--r)}
 #pec .cr-grid{grid-template-columns:52px repeat(7,minmax(0,1fr));gap:3px}
 #pec .cr-grid button{font-size:.72rem}}
+/* Même cadre que les autres pages du site */
+body{margin:0;padding:50px 50px 0}
+@media (max-width:800px){body{padding:10px 10px 0}}
 </style>
 </head>
-<body style="margin:0">
+<body>
 <div id="pec">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="pc-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
@@ -814,6 +827,42 @@ window.PEC_CONFIG = window.PEC_CONFIG || {
   nav.addEventListener("click", e => { if (e.target.closest("a")) setNav(false); });
   addEventListener("keydown", e => { if (e.key === "Escape") setNav(false); });
   document.addEventListener("click", e => { if (!e.target.closest(".pc-hdr")) setNav(false); });
+  // la barre de menu ne déborde jamais : si les liens ne tiennent plus, on passe au bouton menu
+  const hdr = $(".pc-hdr"), hdrIn = $(".pc-hdr__in");
+  if (hdr && hdrIn) {
+    let compact = false;
+    const small = matchMedia("(max-width:1180px)");
+    const overflows = () => {
+      const r = hdrIn.getBoundingClientRect();
+      return hdrIn.scrollWidth > hdrIn.clientWidth + 1 || [...hdrIn.children].some(c => getComputedStyle(c).display !== "none" && c.getBoundingClientRect().right > r.right + 1);
+    };
+    const fit = () => {
+      hdr.classList.add("pc-measure");
+      hdr.classList.remove("is-compact", "is-tight");
+      let over = false;
+      if (!small.matches) {
+        // 1) tous les liens ; 2) liens plus serrés ; 3) bouton menu
+        // police un peu plus petite, étape par étape, jusqu'à ce que tout tienne dans la barre
+        if (overflows()) {
+          hdr.classList.add("is-tight"); over = true;
+          for (const [fs, pad] of [[".86rem", "9px"], [".82rem", "8px"], [".78rem", "7px"], [".75rem", "6px"], [".72rem", "5px"], [".69rem", "4px"]]) {
+            hdr.style.setProperty("--nav-fs", fs); hdr.style.setProperty("--nav-pad", pad);
+            if (!overflows()) { over = false; break; }
+          }
+          if (over) hdr.classList.remove("is-tight");
+        }
+      }
+      hdr.classList.toggle("is-compact", over);
+      if (compact && !over) setNav(false);
+      compact = over;
+      requestAnimationFrame(() => hdr.classList.remove("pc-measure"));
+    };
+    fit();
+    addEventListener("resize", fit);
+    addEventListener("load", fit);
+    if (document.fonts) document.fonts.ready.then(fit);
+  }
+
 
   // apparitions au défilement (seuls les éléments sous la ligne de flottaison sont masqués)
   $$("[data-stagger]").forEach(p => [...p.querySelectorAll(":scope > [data-a]")].forEach((c, n) => c.style.setProperty("--d", (n * 0.08) + "s")));
